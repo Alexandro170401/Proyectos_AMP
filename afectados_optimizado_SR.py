@@ -114,7 +114,7 @@ try:
         COUNT(*) AS clientes,
         SUM(afectado) AS afectados,
         COUNT(DISTINCT(m_incident_number)) AS masivas
-        FROM tablero.dw_afectados
+        FROM TABLA
         GROUP BY 1
     """)
     resultados = cursor.fetchall()
