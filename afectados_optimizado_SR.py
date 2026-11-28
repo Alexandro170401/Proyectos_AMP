@@ -45,7 +45,7 @@ try:
 
     cursor.execute("""
         DELETE dw
-        FROM tablero.dw_afectados AS dw FORCE INDEX (m_freg)
+        FROM TABLA AS dw FORCE INDEX (m_freg)
         WHERE dw.m_freg >= CAST(DATE_SUB(CURRENT_DATE(), INTERVAL 31 DAY) AS CHAR(100));
     """)
     conexion.commit()
@@ -54,7 +54,7 @@ try:
     # Obtener la última fecha registrada en la tabla
     cursor.execute("""
         SELECT DATE(MAX(m_freg))
-        FROM tablero.dw_afectados
+        FROM TABLA
         WHERE m_freg IS NOT NULL
     """)
 
